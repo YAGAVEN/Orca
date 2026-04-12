@@ -40,10 +40,47 @@ Set these in `backend/.env` before starting the API:
 
 - GET / -> basic welcome message
 - GET /health -> health check status
-- POST /process-consultation -> transcribe consultation audio and generate:
-  - SOAP clinical document
-  - prescription list
-  - FHIR R4 document bundle
+- POST /audio-to-transcript -> transcribe uploaded audio only
+- POST /text-to-structured -> extract prescription details from input text only
+- POST /process-consultation -> sequential pipeline:
+  1.  transcribe audio
+  2.  extract prescription details from transcript
+
+### `/audio-to-transcript` request
+
+`multipart/form-data` fields:
+
+- `audio_file` (required): audio file to transcribe
+
+### `/audio-to-transcript` response
+
+JSON fields:
+
+- `transcript`
+- `transcription_confidence`
+- `review_required`
+- `review_reasons`
+
+### `/text-to-structured` request
+
+`application/json` body:
+
+- `text` (required)
+- `patient_id` (optional)
+- `encounter_id` (optional)
+
+### `/text-to-structured` response
+
+Prescription-only JSON:
+
+- `status`
+- `items[]` with:
+  - `drug_name`
+  - `dosage`
+  - `frequency`
+  - `duration`
+  - `instructions`
+  - `rxnorm_code`
 
 ### `/process-consultation` request
 
@@ -53,4 +90,12 @@ Set these in `backend/.env` before starting the API:
 - `patient_id` (optional)
 - `encounter_id` (optional)
 
-All generated JSON is returned with `status: "PENDING_REVIEW"` for physician oversight.
+### `/process-consultation` response
+
+Combined JSON returned by running both steps one by one:
+
+- `transcript`
+- `transcription_confidence`
+- `review_required`
+- `review_reasons`
+- `prescription` (same shape as `/text-to-structured` response)
