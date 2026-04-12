@@ -26,6 +26,12 @@ Set these in `backend/.env` before starting the API:
 
 - `OPENROUTER_API_KEY` (used by OpenRouter chat completions)
 - `OPENROUTER_MODEL` (optional, defaults to `meta-llama/llama-3.3-70b-instruct:free`)
+- `OPENROUTER_FALLBACK_MODELS` (optional comma-separated fallback models, used when primary model is rate-limited or unavailable)
+  - defaults to `meta-llama/llama-3.2-3b-instruct:free,google/gemma-3-27b-it:free`
+- `OPENROUTER_MAX_RETRIES` (optional, defaults to `3`)
+- `OPENROUTER_MAX_TOKENS` (optional, defaults to `1400`)
+- `OPENROUTER_SITE_URL` (optional, sent as HTTP-Referer)
+- `OPENROUTER_APP_NAME` (optional, sent as X-Title)
 - `FASTER_WHISPER_MODEL_SIZE` (optional, defaults to `large-v3`)
 - `FASTER_WHISPER_DEVICE` (optional, defaults to `auto`)
 - `FASTER_WHISPER_COMPUTE_TYPE` (optional, defaults to `int8`)

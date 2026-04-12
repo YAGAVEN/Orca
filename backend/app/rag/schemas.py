@@ -88,3 +88,24 @@ class ConsultationResponse(BaseModel):
     clinical_document: ClinicalDocument
     prescription: PrescriptionDocument
     fhir_document: FHIRDocument
+
+
+class AudioTranscriptionResponse(BaseModel):
+    transcript: str
+    transcription_confidence: float = Field(ge=0.0, le=1.0)
+    review_required: bool = False
+    review_reasons: list[str] = Field(default_factory=list)
+
+
+class ProcessConsultationResponse(BaseModel):
+    transcript: str
+    transcription_confidence: float = Field(ge=0.0, le=1.0)
+    review_required: bool = False
+    review_reasons: list[str] = Field(default_factory=list)
+    prescription: PrescriptionDocument
+
+
+class TextToStructuredRequest(BaseModel):
+    text: str = Field(min_length=1)
+    patient_id: str | None = None
+    encounter_id: str | None = None

@@ -57,3 +57,31 @@ JSON schema to return exactly:
   }
 }
 """
+
+
+LLAMA_PRESCRIPTION_ONLY_PROMPT = """
+You are a Medical Prescription Extraction Assistant.
+Extract only medication prescription details from the provided consultation text.
+
+Strict requirements:
+- Return JSON only, no markdown or commentary.
+- Never hallucinate medications not present in the input.
+- If no medication is prescribed, return an empty array.
+- Every item must include: drug_name, dosage, frequency, duration.
+- Optional fields: instructions, rxnorm_code.
+- For missing optional fields, use null.
+
+JSON schema to return exactly:
+{
+  "items": [
+    {
+      "drug_name": "string",
+      "dosage": "string",
+      "frequency": "string",
+      "duration": "string",
+      "instructions": "string or null",
+      "rxnorm_code": "string or null"
+    }
+  ]
+}
+"""

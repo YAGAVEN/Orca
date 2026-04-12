@@ -1,0 +1,11 @@
+#text-to-structured - input
+{
+  "text": "Patient is a 45-year-old male with 3 days of fever, sore throat, dry cough, and body ache. No chest pain or shortness of breath. History of type 2 diabetes on metformin. Vitals: temperature 101.2 F, pulse 96, BP 128/82, SpO2 98% room air. Exam shows mild throat erythema, lungs clear. COVID and influenza rapid tests negative. Assessment: acute viral pharyngitis, fever unspecified, controlled type 2 diabetes mellitus. Plan: paracetamol 650 mg every 8 hours as needed for 3 days, cetirizine 10 mg at night for 5 days, warm saline gargles, hydration, rest, continue metformin 500 mg twice daily, follow up in 3 days or sooner if worsening symptoms.",
+  "patient_id": "P-10021",
+  "encounter_id": "E-2026-04-12-01"
+}
+#audio-to-transcript input
+cropped.wav
+#process-consultation
+cropped.wav note:no prescription mentioned
+any aduio with prescription

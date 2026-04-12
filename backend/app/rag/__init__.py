@@ -1,4 +1,10 @@
-from app.rag.schemas import ConsultationResponse
+from app.rag.schemas import (
+    AudioTranscriptionResponse,
+    ConsultationResponse,
+    ProcessConsultationResponse,
+    PrescriptionDocument,
+    TextToStructuredRequest,
+)
 from app.rag.services import (
     DocumentationAgent,
     OpenRouterRateLimitError,
@@ -6,7 +12,11 @@ from app.rag.services import (
 )
 
 __all__ = [
+    "AudioTranscriptionResponse",
     "ConsultationResponse",
+    "ProcessConsultationResponse",
+    "PrescriptionDocument",
+    "TextToStructuredRequest",
     "DocumentationAgent",
     "OpenRouterRateLimitError",
     "UpstreamServiceError",
