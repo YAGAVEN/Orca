@@ -15,12 +15,12 @@ from typing import Any
 import httpx
 from faster_whisper import WhisperModel
 
-from app.rag.prompts import (
+from app.documentation_agent.prompts import (
     LLAMA_PRESCRIPTION_ONLY_PROMPT,
     LLAMA_SYSTEM_PROMPT,
     MEDICAL_TRANSCRIPTION_INITIAL_PROMPT,
 )
-from app.rag.schemas import ConsultationResponse, PrescriptionDocument
+from app.documentation_agent.schemas import ConsultationResponse, PrescriptionDocument
 
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_OPENROUTER_MODEL = "meta-llama/llama-3.3-70b-instruct:free"

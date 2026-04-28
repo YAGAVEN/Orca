@@ -109,3 +109,10 @@ class TextToStructuredRequest(BaseModel):
     text: str = Field(min_length=1)
     patient_id: str | None = None
     encounter_id: str | None = None
+
+
+class StructuredPrescriptionToPdfRequest(BaseModel):
+    prescription: PrescriptionDocument
+    patient_id: str | None = None
+    encounter_id: str | None = None
+    file_name: str | None = None

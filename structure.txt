@@ -1,0 +1,29 @@
+{
+  "status": "PENDING_REVIEW",
+  "items": [
+    {
+      "drug_name": "paracetamol",
+      "dosage": "650 mg",
+      "frequency": "every 8 hours as needed",
+      "duration": "3 days",
+      "instructions": "as needed",
+      "rxnorm_code": null
+    },
+    {
+      "drug_name": "cetirizine",
+      "dosage": "10 mg",
+      "frequency": "at night",
+      "duration": "5 days",
+      "instructions": "at night",
+      "rxnorm_code": null
+    },
+    {
+      "drug_name": "metformin",
+      "dosage": "500 mg",
+      "frequency": "twice daily",
+      "duration": "ongoing",
+      "instructions": null,
+      "rxnorm_code": null
+    }
+  ]
+}

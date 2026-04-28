@@ -1,20 +1,31 @@
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 from dotenv import load_dotenv
 
-from app.rag import (
+from app.documentation_agent import (
     AudioTranscriptionResponse,
     DocumentationAgent,
     OpenRouterRateLimitError,
     ProcessConsultationResponse,
     PrescriptionDocument,
+    StructuredPrescriptionToPdfRequest,
     TextToStructuredRequest,
     UpstreamServiceError,
 )
+from app.documentation_agent.pdf_service import build_prescription_pdf
 
 load_dotenv()
 
 app = FastAPI(title="Orca API", version="0.1.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/")
@@ -60,6 +71,33 @@ async def text_to_structured(payload: TextToStructuredRequest) -> PrescriptionDo
             text=payload.text,
             patient_id=payload.patient_id,
             encounter_id=payload.encounter_id,
+        )
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    except ValidationError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Generated documentation failed schema validation: {exc.errors()}",
+        ) from exc
+
+
+@app.post("/text-to-structured/pdf")
+async def text_to_structured_pdf(payload: StructuredPrescriptionToPdfRequest) -> Response:
+    try:
+        pdf_bytes = build_prescription_pdf(
+            prescription=payload.prescription,
+            patient_id=payload.patient_id,
+            encounter_id=payload.encounter_id,
+        )
+        filename_suffix = payload.file_name or payload.encounter_id or "prescription"
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": (
+                    f'attachment; filename="prescription_{filename_suffix}.pdf"'
+                )
+            },
         )
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
